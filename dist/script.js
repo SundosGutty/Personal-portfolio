@@ -52,7 +52,7 @@ let storyTimer;
 let storyHintTimer;
 let storyOpenedBy;
 const seenStories = new Set();
-let activeCaseChapter = 'thinking';
+let activeCaseChapter = 'content';
 let caseInView = false;
 let caseScrollFrame;
 let loaderDismissed = false;
@@ -191,7 +191,7 @@ const briefContent = {
       prompt: 'The brief / Prototype with AI',
       title: 'Give AI a specific job—not the whole strategy.',
       copy: 'I’d use AI to speed up research, variations and prototypes, then apply judgment and test the result with real people.',
-      proof: 'Four years of frontend development'
+      proof: 'FeedForward · my AI content-insights tool'
     },
     ar: {
       prompt: 'المهمة / بناء نموذج أولي بالذكاء الاصطناعي',
@@ -697,13 +697,26 @@ const updateReelSoundButtons = () => {
   });
 };
 
+const visibleReels = new Set();
 const syncReelPlayback = () => {
-  const shouldPlay = activeCaseChapter === 'content' && caseInView && !document.hidden;
-  reelVideos.forEach((video, index) => {
-    if (shouldPlay && index === activeReelIndex) video.play().catch(() => {});
-    else video.pause();
+  reelVideos.forEach((video) => {
+    if (!document.hidden && visibleReels.has(video)) {
+      if (video.paused) video.play().catch(() => {});
+    } else if (!video.paused) video.pause();
   });
 };
+if ('IntersectionObserver' in window) {
+  const reelObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visibleReels.add(entry.target);
+      else visibleReels.delete(entry.target);
+    });
+    syncReelPlayback();
+  }, { threshold: .35 });
+  reelVideos.forEach((video) => reelObserver.observe(video));
+} else {
+  reelVideos.forEach((video) => visibleReels.add(video));
+}
 
 const activateCaseChapter = (chapterKey, moveFocus = false) => {
   if (!caseStudy) return;
@@ -863,7 +876,7 @@ if (caseStudy) {
     caseInView = entries.some((entry) => entry.isIntersecting);
     syncReelPlayback();
   }, { threshold: .18 });
-  caseObserver.observe(caseStudy);
+  caseObserver.observe(document.querySelector('.phone-stack') || caseStudy);
 }
 document.addEventListener('visibilitychange', syncReelPlayback);
 
@@ -1287,3 +1300,84 @@ if (terminal) {
 }
 
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
+
+
+/* Depth on scroll: parallax layers, staggered screenshots, timeline progress, project scroll-spy */
+{
+  const depthMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const depthItems = Array.from(document.querySelectorAll('[data-depth]'));
+  const depthGroups = Array.from(document.querySelectorAll('[data-depth-group]'));
+  const timelineEl = document.querySelector('[data-timeline]');
+  const indexLinks = Array.from(document.querySelectorAll('.work-index a'));
+  const projects = indexLinks.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  let depthFrame = 0;
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  const updateDepth = () => {
+    depthFrame = 0;
+    const vh = window.innerHeight || 1;
+    if (depthMotion.matches) {
+      depthItems.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 2) return;
+        const p = clamp(((r.top + r.height / 2) - vh / 2) / vh, -1, 1);
+        el.style.setProperty('--depth', p.toFixed(3));
+      });
+      depthGroups.forEach((group) => {
+        const r = group.getBoundingClientRect();
+        const enter = clamp((vh - r.top) / (vh * .7), 0, 1);
+        group.style.setProperty('--enter', enter.toFixed(3));
+      });
+    }
+    if (timelineEl) {
+      const r = timelineEl.getBoundingClientRect();
+      const fill = clamp((vh * .85 - r.top) / (r.height + vh * .35), 0, 1);
+      timelineEl.style.setProperty('--fill', fill.toFixed(3));
+    }
+    if (projects.length) {
+      let active = -1;
+      projects.forEach((project, i) => { if (project.getBoundingClientRect().top < vh * .45) active = i; });
+      indexLinks.forEach((link, i) => link.classList.toggle('is-current', i === active));
+    }
+  };
+  const requestDepth = () => { if (!depthFrame) depthFrame = requestAnimationFrame(updateDepth); };
+  window.addEventListener('scroll', requestDepth, { passive: true });
+  window.addEventListener('resize', requestDepth);
+  depthMotion.addEventListener?.('change', () => {
+    if (!depthMotion.matches) {
+      depthItems.forEach((el) => el.style.removeProperty('--depth'));
+      depthGroups.forEach((el) => el.style.removeProperty('--enter'));
+    }
+    requestDepth();
+  });
+  document.documentElement.classList.add('has-depth');
+  updateDepth();
+}
+
+/* Carousel */
+document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+  const track = carousel.querySelector('[data-carousel-track]');
+  const slides = Array.from(track.children);
+  const count = carousel.querySelector('[data-carousel-count]');
+  const prev = carousel.querySelector('[data-carousel-prev]');
+  const next = carousel.querySelector('[data-carousel-next]');
+  const current = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+  const go = (i) => {
+    const index = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: index * track.clientWidth, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  const update = () => {
+    const i = current();
+    if (count) count.textContent = `${i + 1} / ${slides.length}`;
+    if (prev) prev.disabled = i <= 0;
+    if (next) next.disabled = i >= slides.length - 1;
+  };
+  prev?.addEventListener('click', () => go(current() - 1));
+  next?.addEventListener('click', () => go(current() + 1));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+  });
+  let t;
+  track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+  update();
+});

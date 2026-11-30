@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('is-loading');</script>
-  <link rel="stylesheet" href="styles.css?v=20261124-4">
+  <link rel="stylesheet" href="styles.css?v=20261130-3">
 </head>
 <body>
   <div class="page-loader" data-page-loader role="status" aria-label="Loading portfolio">
@@ -26,9 +26,9 @@
     </a>
     <div class="header-side">
       <nav id="site-nav" class="site-nav" aria-label="Primary navigation" data-nav>
-        <a href="#about">About</a>
         <a href="#work">Work</a>
-        <a href="#method">How I think</a>
+        <a href="#about">About</a>
+        <a href="#briefs">How I think</a>
         <a href="#contact">Contact</a>
       </nav>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>
@@ -47,16 +47,17 @@
           <span>people choose to <span class="scribble">follow.</span></span>
         </h1>
         <div class="hero-intro">
-          <p>I’m a content and organic growth marketer who’s grown an Arabic travel platform from 1.2K to 26.2K followers. I bring four years in software development, hands-on SEO and a habit of testing what people actually save, share and come back for.</p>
-          <div class="growth-proof" role="img" aria-label="Instagram audience growth from 1.2K to 26.2K followers, a 2,083 percent increase">
+          <p>I’m a content and organic growth marketer who’s grown an Arabic travel platform from 1.2K to 26.2K followers (2021–2026). I bring four years in software development, hands-on SEO and a habit of testing what people actually save, share and come back for.</p>
+          <p class="open-to">Open to: Social Media Manager, Content Marketing or Organic Growth roles</p>
+          <div class="growth-proof" role="img" aria-label="Instagram audience growth from 1.2K followers in 2021 to 26.2K in 2026, a 2,083 percent increase">
             <div class="growth-change">
               <strong>+2,083%</strong>
               <span>organic growth</span>
             </div>
             <div class="growth-journey" aria-hidden="true">
-              <div class="growth-point growth-point-start"><strong>1.2K</strong><span>starting point</span></div>
+              <div class="growth-point growth-point-start"><strong>1.2K</strong><span>in 2021</span></div>
               <div class="growth-path"><i></i></div>
-              <div class="growth-point growth-point-end"><strong>26.2K</strong><span>followers today</span></div>
+              <div class="growth-point growth-point-end"><strong>26.2K</strong><span>in 2026</span></div>
             </div>
           </div>
           <a class="hero-contact" href="mailto:sundosgutty@gmail.com" aria-label="Email Sundos Gutty"><span class="hero-contact-label">Let’s talk</span></a>
@@ -64,7 +65,7 @@
         </div>
 
         <div class="hero-collage reveal" aria-label="Instagram-style portrait post">
-          <figure class="instagram-post">
+          <figure class="instagram-post" data-depth style="--speed:-30">
             <div class="instagram-head">
             <button class="instagram-avatar" type="button" data-story-open aria-label="Open Sundos Gutty’s story">
               <img src="assets/sundos-portrait.jpeg" width="768" height="1024" alt="Sundos Gutty">
@@ -81,18 +82,19 @@
           <figcaption class="instagram-actions" aria-label="Instagram post actions">
             <button class="engagement-metric metric-likes" type="button" data-instagram-like aria-label="Like this post" aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
-              <strong data-engagement="likes" data-target="4821">0</strong><span class="visually-hidden">likes</span>
+              <strong data-engagement="likes" data-target="332">0</strong><span class="visually-hidden">likes</span>
             </button>
             <a class="engagement-metric metric-comments" href="https://www.instagram.com/travelma3sundos/" target="_blank" rel="noreferrer" aria-label="Open TravelMa3Sundos on Instagram">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg>
-              <strong data-engagement="comments" data-target="96">0</strong><span class="visually-hidden">comments</span>
+              <strong data-engagement="comments" data-target="20">0</strong><span class="visually-hidden">comments</span>
             </a>
             <button class="engagement-metric metric-shares" type="button" data-instagram-share aria-label="Share this portfolio">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-              <strong data-engagement="shares" data-target="437">0</strong><span class="visually-hidden">shares</span>
+              <strong data-engagement="shares" data-target="392">0</strong><span class="visually-hidden">shares</span>
             </button>
             <button class="instagram-save" type="button" data-instagram-save aria-label="Save this portfolio" aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-4-7 4Z"/></svg>
+              <strong class="save-count">792</strong><span class="visually-hidden">saves</span>
             </button>
           </figcaption>
         </figure>
@@ -111,6 +113,254 @@
       </div>
     </div>
 
+    <section class="work section-pad" id="work">
+      <div class="work-heading reveal">
+        <h2>Strategy you can see <em>in the work.</em></h2>
+      </div>
+      <div class="work-intro reveal">
+        <p>Four projects, one approach: find what people actually need, make content that’s useful, then let the numbers decide what comes next.</p>
+        <nav class="work-index" aria-label="Projects">
+          <a href="#travelma3sundos"><span>01</span><strong>TravelMa3Sundos</strong><small>Own platform · 1.2K → 26.2K</small></a>
+          <a href="#kalimero"><span>02</span><strong>Kalimero Catering</strong><small>Current client · launching soon</small></a>
+          <a href="#hotel"><span>03</span><strong>Mendeli Street Hotel</strong><small>Hospitality brand · 2017–2021</small></a>
+          <a href="#feedforward"><span>04</span><strong>FeedForward</strong><small>AI side project</small></a>
+        </nav>
+      </div>
+
+      <article class="project case-study reveal" id="travelma3sundos" aria-labelledby="tm-title">
+        <header class="case-head">
+          <div>
+            <p class="case-type"><span class="project-num">01</span> Own platform · Arabic travel content</p>
+            <h3 id="tm-title">TravelMa3Sundos</h3>
+          </div>
+          <div class="case-result">
+            <strong>1.2K → 26.2K</strong>
+            <span>followers, grown organically · 2021–2026</span>
+          </div>
+        </header>
+
+        <div class="project-row">
+          <h4 class="project-label">The brief</h4>
+          <div class="project-brief">
+            <p>Build an Arabic travel platform that helps people plan better and spend smarter, while learning what makes them stop, save, share and come back.</p>
+            <ul class="tool-chips" aria-label="My role">
+              <li>Audience &amp; competitor research</li><li>Content strategy</li><li>Filming &amp; editing</li><li>Community management</li><li>Performance analysis</li><li>Brand partnerships</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <h4 class="project-label">The content</h4>
+          <div class="project-content">
+          <div class="phone-stack" aria-label="Four Instagram reel examples">
+            <div class="phone-card phone-one" data-depth style="--speed:-40">
+              <div class="phone-screen">
+                <video muted loop playsinline preload="metadata" poster="assets/reel-01-poster.jpg" aria-label="Instagram reel example one">
+                  <source src="assets/reel-01.mp4" type="video/mp4">
+                </video>
+                <button class="reel-sound" type="button" data-video-sound aria-label="Turn sound on" aria-pressed="false"><svg class="reel-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><svg class="reel-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="m16 10 5 5M21 10l-5 5"/></svg></button>
+              </div>
+              <small>KNICKS NIGHT, NYC</small>
+              <p class="reel-stats">3.5K views · 30 shares</p>
+            </div>
+            <div class="phone-card phone-two" data-depth style="--speed:30">
+              <div class="phone-screen">
+                <video muted loop playsinline preload="metadata" poster="assets/reel-02-poster.jpg" aria-label="Instagram reel example two">
+                  <source src="assets/reel-02.mp4" type="video/mp4">
+                </video>
+                <button class="reel-sound" type="button" data-video-sound aria-label="Turn sound on" aria-pressed="false"><svg class="reel-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><svg class="reel-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="m16 10 5 5M21 10l-5 5"/></svg></button>
+              </div>
+              <small>LUXURY SPA STAY</small>
+              <p class="reel-stats">92.9K views · 1.1K shares</p>
+            </div>
+            <div class="phone-card phone-three" data-depth style="--speed:-25">
+              <div class="phone-screen">
+                <video muted loop playsinline preload="metadata" poster="assets/reel-03-poster.jpg" aria-label="Instagram reel example three">
+                  <source src="assets/reel-03.mp4" type="video/mp4">
+                </video>
+                <button class="reel-sound" type="button" data-video-sound aria-label="Turn sound on" aria-pressed="false"><svg class="reel-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><svg class="reel-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="m16 10 5 5M21 10l-5 5"/></svg></button>
+              </div>
+              <small>FLIGHT HACK</small>
+              <p class="reel-stats">25.1K views · 734 shares</p>
+            </div>
+            <div class="phone-card phone-four" data-depth style="--speed:45">
+              <div class="phone-screen">
+                <video muted loop playsinline preload="metadata" poster="assets/reel-04-poster.jpg" aria-label="Instagram reel example four: a perfect day in SoHo, New York">
+                  <source src="assets/reel-04.mp4" type="video/mp4">
+                </video>
+                <button class="reel-sound" type="button" data-video-sound aria-label="Turn sound on" aria-pressed="false"><svg class="reel-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><svg class="reel-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="m16 10 5 5M21 10l-5 5"/></svg></button>
+              </div>
+              <small>A DAY IN SOHO</small>
+              <p class="reel-stats">6.6K views · 258 saves</p>
+            </div>
+          </div>
+            <div class="insight-copy">
+              <h5>Getting more from every trip became my strongest content.</h5>
+              <p>My best-performing content helps people get real value for what they spend: smarter bookings, stays worth the price and experiences worth the trip. Creativity gets attention; usefulness earns a place in someone’s plans.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-row" id="latest-post">
+          <h4 class="project-label">The results</h4>
+          <div class="project-results">
+            <dl class="result-stats">
+              <div><dt>Followers</dt><dd>26.2K</dd><small>from about 1.2K in 2021</small></div>
+              <div><dt>Views</dt><dd>98.9K</dd><small>selected period, all formats</small></div>
+              <div><dt>Latest post</dt><dd>46.4K</dd><small>views in 8 days, Nov 2026</small></div>
+              <div><dt>Saves</dt><dd>792</dd><small>on that post, more than 2× its likes</small></div>
+            </dl>
+            <div class="receipts" data-depth-group aria-label="Instagram screenshots">
+              <figure>
+                <button class="proof-image-frame" type="button" data-proof-open aria-label="View the earliest profile screenshot at full size"><img src="assets/instagram-profile-1857.jpeg" width="1284" height="2778" loading="lazy" decoding="async" alt="Archived Instagram profile showing 1,857 followers"></button>
+                <figcaption>Earliest snapshot I saved (1,857 followers). The account started at about 1.2K in 2021.</figcaption>
+              </figure>
+              <figure>
+                <button class="proof-image-frame" type="button" data-proof-open aria-label="View the current dashboard screenshot at full size"><img src="assets/instagram-dashboard-26201.jpeg" width="1320" height="2868" loading="lazy" decoding="async" alt="Instagram professional dashboard showing 26,201 followers and 98,916 views"></button>
+                <figcaption>The audience today: 26,201 followers.</figcaption>
+              </figure>
+              <figure>
+                <button class="proof-image-frame" type="button" data-proof-open aria-label="View the views by format screenshot at full size"><img src="assets/instagram-performance-98916.jpeg" width="1320" height="2868" loading="lazy" decoding="async" alt="Instagram Insights showing 98,916 views and views by content type"></button>
+                <figcaption>98,916 views, split by format.</figcaption>
+              </figure>
+              <figure>
+                <button class="proof-image-frame" type="button" data-proof-open aria-label="View the latest post insights at full size"><img src="assets/post-insights-46416.jpg" width="589" height="970" loading="lazy" decoding="async" alt="Instagram post insights showing 46,416 views, 27,921 viewers, 792 saves, 392 shares and 94 follows"></button>
+                <figcaption>Latest post: 46,416 views, 392 shares, 94 new follows.</figcaption>
+              </figure>
+            </div>
+            <div class="extra-links">
+              <a class="extra-link" href="https://www.instagram.com/p/DgGBy-lla8A/" target="_blank" rel="noreferrer">View the latest post</a>
+              <a class="extra-link" href="https://www.instagram.com/travelma3sundos/" target="_blank" rel="noreferrer">Visit TravelMa3Sundos</a>
+            </div>
+            <p class="evidence-note">Source: Instagram professional dashboard, November 2026. Insights weren’t available for the 1,857-follower snapshot.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal" id="kalimero" aria-labelledby="kalimero-title">
+        <header class="case-head">
+          <div>
+            <p class="case-type"><span class="project-num">02</span> Current client · Catering brand</p>
+            <h3 id="kalimero-title">Kalimero Catering</h3>
+          </div>
+          <div class="case-result">
+            <strong>Launching soon</strong>
+            <span>Launch content produced &amp; scheduled</span>
+          </div>
+        </header>
+        <div class="project-row">
+          <h4 class="project-label">The brief</h4>
+          <div class="project-brief">
+            <p>A catering brand building its social presence from zero. I set up and optimised its channels, defined the positioning in a client brief and planned a monthly content calendar. The launch content shows what makes them different: food cooked live at the event, a team guests get to meet, and a clear call to book.</p>
+            <ul class="tool-chips" aria-label="Scope"><li>Channel setup</li><li>Google Business Profile</li><li>Facebook</li><li>TikTok</li><li>Client brief</li><li>Content calendar</li><li>Content production</li></ul>
+          </div>
+        </div>
+        <div class="project-row">
+          <h4 class="project-label">Launch content</h4>
+          <div class="kalimero-content">
+            <div class="kalimero-reels">
+              <div class="phone-card" data-depth style="--speed:-30">
+                <div class="phone-screen">
+                  <video muted loop playsinline preload="metadata" poster="assets/kalimero-reel-01-poster.jpg" aria-label="Kalimero launch reel: live pizza station">
+                    <source src="assets/kalimero-reel-01.mp4" type="video/mp4">
+                  </video>
+                  <button class="reel-sound" type="button" data-video-sound aria-label="Turn sound on" aria-pressed="false"><svg class="reel-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><svg class="reel-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="m16 10 5 5M21 10l-5 5"/></svg></button>
+                </div>
+                <small>PIZZA STATION</small>
+              </div>
+              <div class="phone-card" data-depth style="--speed:35">
+                <div class="phone-screen">
+                  <video muted loop playsinline preload="metadata" poster="assets/kalimero-reel-02-poster.jpg" aria-label="Kalimero launch reel: event atmosphere">
+                    <source src="assets/kalimero-reel-02.mp4" type="video/mp4">
+                  </video>
+                  <button class="reel-sound" type="button" data-video-sound aria-label="Turn sound on" aria-pressed="false"><svg class="reel-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><svg class="reel-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="m16 10 5 5M21 10l-5 5"/></svg></button>
+                </div>
+                <small>EVENT VIBES</small>
+              </div>
+            </div>
+            <div class="carousel" data-carousel>
+              <div class="carousel-track" tabindex="0" aria-label="Kalimero launch carousel, 6 slides" data-carousel-track>
+                  <figure class="carousel-slide"><img src="assets/kalimero-slide-1.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Kalimero carousel slide 1 of 6"></figure>
+                  <figure class="carousel-slide"><img src="assets/kalimero-slide-2.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Kalimero carousel slide 2 of 6"></figure>
+                  <figure class="carousel-slide"><img src="assets/kalimero-slide-3.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Kalimero carousel slide 3 of 6"></figure>
+                  <figure class="carousel-slide"><img src="assets/kalimero-slide-4.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Kalimero carousel slide 4 of 6"></figure>
+                  <figure class="carousel-slide"><img src="assets/kalimero-slide-5.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Kalimero carousel slide 5 of 6"></figure>
+                  <figure class="carousel-slide"><img src="assets/kalimero-slide-6.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Kalimero carousel slide 6 of 6"></figure>
+              </div>
+              <div class="carousel-controls">
+                <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <span class="carousel-count" data-carousel-count aria-live="polite">1 / 6</span>
+                <button type="button" class="carousel-btn" data-carousel-next aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+              <small class="carousel-caption">CAROUSEL · 6 SLIDES, ENDING ON A BOOKING CTA</small>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal" id="hotel" aria-labelledby="hotel-title">
+        <header class="case-head">
+          <div>
+            <p class="case-type"><span class="project-num">03</span> Hospitality brand · Instagram</p>
+            <h3 id="hotel-title">Mendeli Street Hotel</h3>
+          </div>
+          <div class="case-result">
+            <strong>2017–2021</strong>
+            <span>Concierge &amp; Social Media Coordinator, Tel Aviv</span>
+          </div>
+        </header>
+        <div class="project-row">
+          <h4 class="project-label">The feed</h4>
+          <div class="hotel-layout">
+            <div class="hotel-copy">
+            <p>For a boutique hotel in Tel Aviv, I helped shape a feed that felt sophisticated and calm, with clean, modern frames of rooms, food and drinks that let the design speak for itself.</p>
+            <p>The content spoke to couples looking for a stylish city escape, showing the small moments of a stay together: a shared breakfast, a glass of wine, a quiet corner by the window.</p>
+            <ul class="marker-list">
+              <li>Content aligned with the brand and guest experience</li>
+              <li>Planned production days with photographers and videographers</li>
+            </ul>
+            <div class="hotel-links">
+              <a class="hotel-link" href="https://www.instagram.com/p/Bs-EGYwnnQS/" target="_blank" rel="noreferrer">View post 01 on Instagram</a>
+              <a class="hotel-link" href="https://www.instagram.com/p/B2eIiKznqcC/" target="_blank" rel="noreferrer">View post 02 on Instagram</a>
+            </div>
+          </div>
+          <div class="hotel-grids" data-depth-group>
+            <button class="proof-image-frame" type="button" data-proof-open aria-label="View the first Mendeli Street Hotel Instagram grid at full size"><img src="assets/mendeli-grid-01.jpg" width="589" height="1070" loading="lazy" decoding="async" alt="Mendeli Street Hotel Instagram grid with rooms, cocktails, food and couples"></button>
+            <button class="proof-image-frame" type="button" data-proof-open aria-label="View the second Mendeli Street Hotel Instagram grid at full size"><img src="assets/mendeli-grid-02.jpg" width="589" height="1070" loading="lazy" decoding="async" alt="Mendeli Street Hotel Instagram grid with the hotel entrance, branded tote bags, breakfast and wine"></button>
+          </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal" id="feedforward" aria-labelledby="feedforward-title">
+        <header class="case-head">
+          <div>
+            <p class="case-type"><span class="project-num">04</span> Side project · AI-assisted content intelligence</p>
+            <h3 id="feedforward-title">FeedForward</h3>
+          </div>
+          <div class="case-result">
+            <strong>Insights → next post</strong>
+            <span>Tested on TravelMa3Sundos data</span>
+          </div>
+        </header>
+        <div class="project-row">
+          <h4 class="project-label">The idea</h4>
+          <div class="extra-layout">
+            <div class="extra-copy">
+              <p>Instagram Insights tells creators what happened, but not what to make next. FeedForward turns Insights screenshots into three ranked content experiments, each with the insight, hook, storyboard, CTA, the metric to watch and a success threshold.</p>
+              <p>I developed the concept and workflow and tested it with real performance data from my own account. It brings together content strategy, audience analytics, AI-assisted analysis and product thinking.</p>
+            </div>
+            <div class="extra-copy">
+              <ul class="tool-chips" aria-label="Tools"><li>AI analysis</li><li>Prompt design</li><li>Product thinking</li><li>Instagram Insights</li></ul>
+              <div class="extra-links">
+                <a class="extra-link" href="https://github.com/SundosGutty/FeedForward" target="_blank" rel="noreferrer">View FeedForward on GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
     <section class="about section-pad" id="about">
       <div class="about-grid">
         <div class="about-title reveal">
@@ -118,33 +368,56 @@
         </div>
         <div class="story-copy reveal">
           <p>Today, I work at the intersection of content, organic growth and audience insight. I turn real questions into useful formats, test what earns attention and trust, then use saves, shares and repeat views to decide what comes next.</p>
-          <p>TravelMa3Sundos is where I practise that thinking in public: I grew the Arabic travel platform from 1.2K to 26.2K followers. My frontend and SEO background helps me move from strategy to execution and work closely with creative, product and technical teams.</p>
+          <p>TravelMa3Sundos is where I practise that thinking in public: I grew the Arabic travel platform from 1.2K to 26.2K followers between 2021 and 2026. My frontend and SEO background helps me move from strategy to execution and work closely with creative, product and technical teams.</p>
           <div class="story-equation">audience insight <i>+</i> creative judgment <i>+</i> technical execution</div>
+          <div class="education" aria-labelledby="education-title">
+            <h3 class="education-title" id="education-title">Education &amp; training</h3>
+            <ul class="education-list">
+              <li><strong>Tel Aviv University</strong><span>B.A. Communication and Cinema</span></li>
+              <li><strong>SVCollege</strong><span>Digital Marketing and Social Media Management with AI Tools</span></li>
+              <li><strong>Habetzefer</strong><span>Diploma in Advertising</span></li>
+              <li><strong>Meta</strong><span>Social Media Marketing Specialization</span></li>
+            </ul>
+          </div>
         </div>
       </div>
 
-      <div class="timeline reveal" aria-label="Career timeline">
+      <div class="timeline reveal" data-timeline aria-label="Career timeline">
         <article>
           <span class="timeline-year">2017—21</span>
           <h3>Hospitality + social</h3>
           <p>Created social content, engaged with guests and learned how a brand experience is built in the details at Mendeli Street Hotel.</p>
+          <ul class="tool-chips" aria-label="Tools"><li>Instagram</li><li>Facebook</li><li>Content shoots</li><li>Guest communication</li></ul>
+          <a class="timeline-link" href="#hotel">See the hotel feed</a>
         </article>
         <article>
           <span class="timeline-year">2021—25</span>
           <h3>Fintech development</h3>
           <p>Built responsive fintech products with product, UX and engineering teams, turning complex requirements into clear experiences.</p>
+          <ul class="tool-chips" aria-label="Tools"><li>JavaScript</li><li>Angular</li><li>Ionic</li><li>Node.js</li></ul>
         </article>
         <article>
           <span class="timeline-year">2026</span>
           <h3>SEO foundation</h3>
           <p>Worked on keyword research, on-page SEO and content improvements during a two-month internship at Asael Digital.</p>
+          <ul class="tool-chips" aria-label="Tools"><li>WordPress</li><li>Elementor</li><li>Google Search Console</li><li>Screaming Frog</li><li>Keyword research</li></ul>
+        </article>
+        <article>
+          <span class="timeline-year">2021—NOW</span>
+          <h3>TravelMa3Sundos + organic growth</h3>
+          <p>I’m growing TravelMa3Sundos with content strategy, audience research and measurable experiments. My latest post reached 46.4K views in eight days.</p>
+          <ul class="tool-chips" aria-label="Tools"><li>CapCut</li><li>Kapwing</li><li>Canva</li><li>Lightroom</li><li>Meta Business Suite</li><li>Instagram Insights</li><li>AI tools</li></ul>
+          <a class="timeline-link" href="#latest-post">See the latest post</a>
         </article>
         <article class="timeline-now">
           <span class="timeline-year">NOW</span>
-          <h3>Organic growth</h3>
-          <p>I’m building an organic-growth portfolio around content strategy, audience research and measurable experiments.</p>
+          <h3>Current client: Kalimero Catering</h3>
+          <p>Social media management for a catering brand, from channel setup to a scheduled launch.</p>
+          <ul class="tool-chips" aria-label="Scope"><li>Client brief</li><li>Content calendar</li><li>Content production</li></ul>
+          <a class="timeline-link" href="#kalimero">See the launch content</a>
         </article>
       </div>
+
     </section>
 
     <section class="brief-lab section-pad" id="briefs">
@@ -170,156 +443,9 @@
           <p class="brief-answer" data-brief-copy>I’d pull recurring questions from comments, search and competitor gaps, turn them into repeatable formats, then track saves, shares and returning viewers—not reach alone.</p>
           <div class="brief-proof">
             <span>Relevant proof</span>
-            <strong data-brief-proof>My own platform · 1.2K → 26.2K</strong>
+            <strong data-brief-proof>My own platform · 1.2K → 26.2K (2021–2026)</strong>
           </div>
         </article>
-      </div>
-    </section>
-
-    <section class="work section-pad" id="work">
-      <div class="work-heading reveal">
-        <h2>Strategy you can see <em>in the work.</em></h2>
-      </div>
-
-      <div class="case-scroll-scene" data-case-scroll>
-      <article class="case-study case-primary reveal" data-case-stage>
-        <div class="case-head">
-          <div>
-            <p class="case-type">Owned platform · Arabic travel content</p>
-            <h3>TravelMa3Sundos</h3>
-          </div>
-          <div class="case-result">
-            <strong>1.2K → 26.2K</strong>
-            <span>followers, grown organically</span>
-          </div>
-        </div>
-
-        <div class="case-explorer" role="tablist" aria-label="Explore the TravelMa3Sundos case study">
-          <button class="case-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="case-thinking" data-case-tab="thinking">Thinking</button>
-          <button class="case-tab" type="button" role="tab" aria-selected="false" aria-controls="case-content" data-case-tab="content" tabindex="-1">Content</button>
-          <button class="case-tab" type="button" role="tab" aria-selected="false" aria-controls="case-proof" data-case-tab="proof" tabindex="-1">Proof</button>
-        </div>
-
-        <section class="case-chapter is-active" id="case-thinking" role="tabpanel" data-case-chapter="thinking">
-        <div class="case-layout case-layout-thinking">
-          <div class="case-story">
-            <h4>The project</h4>
-            <p>Build an Arabic travel platform that helps people plan better and spend smarter, while learning what makes them stop, save, share and come back.</p>
-
-            <h4>My role</h4>
-            <ul class="marker-list">
-              <li>Audience and competitor research</li>
-              <li>Content strategy and format testing</li>
-              <li>Photography, filming and editing</li>
-              <li>Publishing and community management</li>
-              <li>Performance analysis and iteration</li>
-              <li>Brand outreach and partnership development</li>
-            </ul>
-          </div>
-
-        </div>
-        </section>
-
-        <section class="case-chapter" id="case-content" role="tabpanel" data-case-chapter="content" hidden>
-          <div class="case-content-layout">
-          <div class="phone-stack" aria-label="Three Instagram reel examples">
-            <div class="phone-card phone-one">
-              <div class="phone-screen">
-                <video muted loop playsinline preload="none" poster="assets/reel-01-poster.jpg" aria-label="Instagram reel example one">
-                  <source src="assets/reel-01.mp4" type="video/mp4">
-                </video>
-                <button class="reel-sound" type="button" data-video-sound aria-label="Turn sound on" aria-pressed="false"><svg class="reel-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><svg class="reel-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="m16 10 5 5M21 10l-5 5"/></svg></button>
-              </div>
-              <small>REEL / 01</small>
-            </div>
-            <div class="phone-card phone-two">
-              <div class="phone-screen">
-                <video muted loop playsinline preload="none" poster="assets/reel-02-poster.jpg" aria-label="Instagram reel example two">
-                  <source src="assets/reel-02.mp4" type="video/mp4">
-                </video>
-                <button class="reel-sound" type="button" data-video-sound aria-label="Turn sound on" aria-pressed="false"><svg class="reel-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><svg class="reel-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="m16 10 5 5M21 10l-5 5"/></svg></button>
-              </div>
-              <small>REEL / 02</small>
-            </div>
-            <div class="phone-card phone-three">
-              <div class="phone-screen">
-                <video muted loop playsinline preload="none" poster="assets/reel-03-poster.jpg" aria-label="Instagram reel example three">
-                  <source src="assets/reel-03.mp4" type="video/mp4">
-                </video>
-                <button class="reel-sound" type="button" data-video-sound aria-label="Turn sound on" aria-pressed="false"><svg class="reel-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><svg class="reel-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="m16 10 5 5M21 10l-5 5"/></svg></button>
-              </div>
-              <small>REEL / 03</small>
-            </div>
-          </div>
-          <div class="insight-copy">
-            <h4>Money-saving travel tips became my strongest-performing content.</h4>
-            <p>People saved and shared practical recommendations because they could use them later. Creativity gets attention; usefulness earns a place in someone’s plans.</p>
-          </div>
-          </div>
-        </section>
-
-        <section class="case-chapter" id="case-proof" role="tabpanel" data-case-chapter="proof" hidden>
-        <div class="proof-gallery" aria-label="Instagram growth and performance evidence">
-          <figure class="proof-card">
-            <span class="proof-tag">ARCHIVED PROFILE</span>
-            <button class="proof-image-frame" type="button" data-proof-open aria-label="View the archived Instagram profile screenshot at full size"><img src="assets/instagram-profile-1857.jpeg" width="1284" height="2778" loading="lazy" decoding="async" alt="Archived Instagram profile showing 1,857 followers"></button>
-            <figcaption class="proof-card-copy"><strong>1,857 followers</strong><small>A saved snapshot from the early growth stage</small></figcaption>
-          </figure>
-          <figure class="proof-card">
-            <span class="proof-tag">CURRENT DASHBOARD</span>
-            <button class="proof-image-frame" type="button" data-proof-open aria-label="View the current Instagram dashboard screenshot at full size"><img src="assets/instagram-dashboard-26201.jpeg" width="1320" height="2868" loading="lazy" decoding="async" alt="Instagram professional dashboard showing 26,201 followers and 98,916 views"></button>
-            <figcaption class="proof-card-copy"><strong>26,201 followers</strong><small>The audience today, plus selected-period views</small></figcaption>
-          </figure>
-          <figure class="proof-card">
-            <span class="proof-tag">CONTENT PERFORMANCE</span>
-            <button class="proof-image-frame" type="button" data-proof-open aria-label="View the Instagram content performance screenshot at full size"><img src="assets/instagram-performance-98916.jpeg" width="1320" height="2868" loading="lazy" decoding="async" alt="Instagram Insights showing 98,916 views and views by content type"></button>
-            <figcaption class="proof-card-copy"><strong>98,916 views</strong><small>Views by format for the selected period</small></figcaption>
-          </figure>
-        </div>
-        <p class="evidence-note">Source: Instagram professional dashboard screenshots, November 2026. Instagram Insights were not available for the 1,857-follower snapshot.</p>
-        </section>
-      </article>
-      </div>
-
-    </section>
-
-    <section class="method section-pad" id="method">
-      <div class="method-intro reveal">
-        <h2>Scroll-stopping is nice. <em>Worth remembering is better.</em></h2>
-      </div>
-
-      <div class="method-board reveal">
-        <article class="method-note note-coral">
-          <span>01</span>
-          <h3>Start with what people already care about</h3>
-          <p>What are they trying to do, avoid, understand or decide?</p>
-        </article>
-        <article class="method-note note-yellow">
-          <span>02</span>
-          <h3>Make the payoff obvious</h3>
-          <p>A hook earns attention. A useful answer earns the save.</p>
-        </article>
-        <article class="method-note note-blue">
-          <span>03</span>
-          <h3>Give the idea the right format</h3>
-          <p>Strategy still needs the right voice, visual world and level of detail.</p>
-        </article>
-        <article class="method-note note-mint">
-          <span>04</span>
-          <h3>Let the response choose the next test</h3>
-          <p>I use reach, watch time, saves, shares and comments to see what landed—and what to change.</p>
-        </article>
-      </div>
-
-      <div class="technical-edge reveal">
-        <div class="terminal" aria-label="Technical background summary">
-          <div class="terminal-top"><i></i><i></i><i></i><span>sundos / growth-stack</span></div>
-          <pre aria-label="Animated developer profile"><code data-type-code></code><span class="code-cursor" aria-hidden="true"></span></pre>
-        </div>
-        <div class="technical-copy">
-          <h3>I know how content meets the product.</h3>
-          <p>Four years as a developer taught me to work across product, design and engineering, prototype quickly and be precise about measurement. I use AI to move faster while keeping the strategy and judgment human.</p>
-        </div>
       </div>
     </section>
 
@@ -334,8 +460,8 @@
         </figure>
         <div class="human-facts">
           <article>
-            <p class="human-label">My very normal watchlist</p>
-            <h3>My idea of unwinding is a documentary about serial killers. My psychologist says this is apparently fine.</h3>
+            <p class="human-label">How I pick a destination</p>
+            <h3>I plan trips around food. A busy market, a bakery with a queue or a dish I can’t pronounce, and the city is already on my list.</h3>
           </article>
           <article>
             <p class="human-label">One rule when I travel</p>
@@ -354,6 +480,7 @@
         <div class="contact-copy reveal">
           <h2>Looking for a marketer who can <em>think, make and measure?</em></h2>
           <p>I bring audience instinct, content craft and a product mindset. If that sounds useful to your team, I’d love to hear what you’re building.</p>
+          <p class="open-to">Open to: Social Media Manager, Content Marketing or Organic Growth roles</p>
         </div>
 
         <div class="contact-actions reveal">
@@ -408,6 +535,6 @@
     <p class="proof-viewer-hint">Click the screenshot to zoom</p>
   </dialog>
 
-  <script src="script.js?v=20261124-3"></script>
+  <script src="script.js?v=20261130-2"></script>
 </body>
 </html>
