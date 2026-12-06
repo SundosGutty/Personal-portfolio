@@ -1,54 +1,68 @@
-# Sundos Gutty: content and organic growth portfolio
+# Sundos Gutty: marketing portfolio
 
-**Live site: [sundos-gutty-portfolio.netlify.app](https://sundos-gutty-portfolio.netlify.app/)**
+**🌍 Live: [sundos-gutty-portfolio.netlify.app](https://sundos-gutty-portfolio.netlify.app/)**
 
-My personal portfolio as a **content and organic growth marketer**. It tells one story: I grew an Arabic travel platform from 1.2K to 26.2K followers (2021–2026), and I bring four years of software development and hands-on SEO to how I plan, make and measure content.
+![Hero: "I create content people choose to follow"](docs/screenshots/hero.jpg)
 
-I'm open to Social Media Manager, Content Marketing and Organic Growth roles.
+## The brief
 
-![Hero: "I create content people choose to follow", with an Instagram post card](docs/screenshots/hero.jpg)
+I'm moving into **Social Media Manager, Content Marketing and Organic Growth** roles. My path isn't the usual one: I've worked in hospitality, fintech development and SEO, and I built my own travel platform. A CV lists those jobs, but it can't show *how I think*.
 
-## What's on the page
+**The goal:** a portfolio that makes a hiring manager think *"she can plan it, make it and measure it"* within the first scroll, and then gives them the proof.
 
-- **Hero.** The headline, the growth line (1.2K in 2021 to 26.2K in 2026, +2,083%) and a live-feeling Instagram post card with reactions.
-- **Work: "Strategy you can see in the work."** Four case studies, each with the brief, the content and the results:
-  1. **TravelMa3Sundos**: my own Arabic travel platform, 1.2K → 26.2K followers.
-  2. **Kalimero Catering**: current client, launching now.
-  3. **Mendeli Street Hotel**: hospitality brand.
-  4. **FeedForward**: an AI side project that turns post performance into content experiments.
-- **About.** A timeline from hospitality and fintech development, through SEO, to content and organic growth, with education and training.
-- **"Pick a brief."** An interactive section: choose a goal (grow an audience, build a content system, improve organic discovery, prototype with AI) and see the first move I'd make and why.
-- **Human.** The person behind the content: food, travel and the details I don't want to lose.
-- **Contact.** LinkedIn, email, CV download and Instagram.
+## The audience
+
+**Hiring managers, recruiters and marketing leads.** They look at many portfolios quickly, they distrust pretty pages with no numbers, and they want to see strategy, not just aesthetics.
+
+## Strategy
+
+**Lead with the result, then show the work behind it.**
+
+1. **The hero opens with the number.** "I create content people choose to follow", followed by **1.2K → 26.2K followers, +2,083% organic growth (2021–2026)** and a familiar Instagram-style post card. A hiring manager gets the story in five seconds.
+2. **"Strategy you can see in the work."** Four case studies, each told as *brief → content → results*:
+   - **TravelMa3Sundos**: my own platform, grown organically to 26.2K. Its latest post reached 46.4K views in 8 days, with 792 saves, more than twice its likes.
+   - **Kalimero Catering**: a current client building from zero. I set up its channels, wrote the client brief and content calendar, and produced the launch content.
+   - **Mendeli Street Hotel**: a boutique Tel Aviv hotel feed, sophisticated and calm, aimed at couples (2017–2021).
+   - **FeedForward**: a side project that turns Insights into the next content experiment.
+3. **"My route into marketing wasn't linear. It made me better at the work."** The career timeline turns an unusual path into a strength: hospitality empathy, a developer's logic and SEO habits.
+4. **"Pick a brief."** An interactive section where the visitor chooses a goal (grow an audience, build a content system, improve organic discovery, prototype with AI) and sees the first move I'd make. It shows my thinking instead of describing it.
+5. **"A marketer, yes. A person first."** Food, travel and curiosity. People hire people.
+6. **Contact.** LinkedIn, email, a downloadable CV and the live Instagram account.
 
 <table>
 <tr>
-<td><img src="docs/screenshots/work.jpg" alt="Work section with four projects and the TravelMa3Sundos case study"></td>
-<td><img src="docs/screenshots/briefs.jpg" alt="Interactive 'Pick a brief' section"></td>
+<td><img src="docs/screenshots/work.jpg" alt="Work: four case studies"></td>
+<td><img src="docs/screenshots/briefs.jpg" alt="Pick a brief: interactive strategy section"></td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/about.jpg" alt="About section with career timeline"></td>
-<td><img src="docs/screenshots/contact.jpg" alt="Contact section"></td>
+<td><img src="docs/screenshots/about.jpg" alt="About: career timeline"></td>
+<td><img src="docs/screenshots/contact.jpg" alt="Contact"></td>
 </tr>
 </table>
 
+## Creative direction
+
+**Colour: soft lavender paper, deep plum ink and a confident purple.** Purple sits between creative and strategic, which is exactly the role I'm going for. The lavender background feels calm and professional without looking corporate. Instagram's red heart and a bold blue ticker bring in the language of social media.
+
+**Typography, with three voices:**
+- **Instrument Serif**, including italics, for headlines. It feels editorial and magazine-like, the voice of a storyteller ("I create *content* people choose to follow").
+- **Manrope** for body text: modern, friendly and easy to read.
+- **DM Mono** for numbers, labels and the skills ticker. It looks like a dashboard, a quiet signal that *the data matters here*.
+
+**Native to the channel.** The hero card is styled like an Instagram post, with likes, comments, shares and saves, so a social media hiring manager immediately recognises the world I work in.
+
+**Proof everywhere.** Real Reels, real carousels and real Insights screenshots, each with its source and date.
+
 <p align="center"><img src="docs/screenshots/mobile.jpg" alt="The portfolio on a phone" width="300"></p>
 
-## How it's built
+## What we made
 
-- **Static site, no framework.** `dist/` holds hand-written HTML, CSS and vanilla JavaScript: the sticky header, mobile menu, skills ticker, page loader, live reactions, typed-code animation and the interactive brief picker.
-- **Real work samples.** Reels, carousels and insight screenshots live in `dist/assets/`, and the CV is downloadable as a PDF.
-- **Deploy.** Netlify publishes `dist/` (see `netlify.toml`). Every push to `main` goes live.
+A portfolio site that works as a pitch: it states the result, shows the work, demonstrates the thinking and ends with an easy way to talk. It's ready to share from my CV, LinkedIn and job applications.
 
-## Run it locally
+## Behind the build
 
-```bash
-cd dist
-python3 -m http.server 8080
-```
-
-Then open <http://localhost:8080>.
+A hand-coded static site (HTML, CSS and JavaScript in `dist/`), deployed on Netlify and updated automatically from this repository. Run it locally with `cd dist && python3 -m http.server 8080`.
 
 ---
 
-**Sundos Gutty** · [Portfolio](https://sundos-gutty-portfolio.netlify.app/) · [Instagram @travelma3sundos](https://www.instagram.com/travelma3sundos/) · [Creator site](https://travelma3sundos.netlify.app)
+**Sundos Gutty** · [Portfolio](https://sundos-gutty-portfolio.netlify.app/) · [@travelma3sundos](https://www.instagram.com/travelma3sundos/) · [Creator site](https://travelma3sundos.netlify.app)
