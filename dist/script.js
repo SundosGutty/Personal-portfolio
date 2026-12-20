@@ -109,7 +109,7 @@ const briefContent = {
     en: {
       prompt: 'The brief / Build the right audience',
       title: 'Start with the reason someone would save it.',
-      copy: 'I’d pull recurring questions from comments, search and competitor gaps, turn them into repeatable formats, then track saves, shares and returning viewers—not reach alone.',
+      copy: 'I’d pull repeat questions from comments, search and competitor gaps. Turn them into formats. Then track saves, shares and return visits, not reach alone.',
       proof: 'My own platform · 1.2K → 26.2K'
     },
     ar: {
@@ -136,7 +136,7 @@ const briefContent = {
     en: {
       prompt: 'The brief / Build a content system',
       title: 'Turn scattered ideas into a rhythm the team can sustain.',
-      copy: 'I’d define the audience problem, three or four content pillars, repeatable formats and a realistic publishing rhythm, then review the results every week.',
+      copy: 'I’d define the audience problem, three or four content pillars and formats that repeat. Set a rhythm the team can keep. Review results weekly.',
       proof: 'TravelMa3Sundos · Strategy, production and publishing'
     },
     ar: {
@@ -163,7 +163,7 @@ const briefContent = {
     en: {
       prompt: 'The brief / Improve organic discovery',
       title: 'Match real search intent with a useful answer.',
-      copy: 'I’d group the questions people already ask by intent, fix the page structure and build answers that are easy to find and genuinely useful.',
+      copy: 'I’d group the questions people already ask by intent. Fix the page structure. Write answers that are easy to find and actually help.',
       proof: 'SEO internship · Asael Digital'
     },
     ar: {
@@ -189,9 +189,9 @@ const briefContent = {
     number: '04 / 04',
     en: {
       prompt: 'The brief / Prototype with AI',
-      title: 'Give AI a specific job—not the whole strategy.',
-      copy: 'I’d use AI to speed up research, variations and prototypes, then apply judgment and test the result with real people.',
-      proof: 'FeedForward · my AI content-insights tool'
+      title: 'Give AI one clear job, not the whole strategy.',
+      copy: 'I’d use AI to speed up research, variations and prototypes. Then apply judgment and test with real people.',
+      proof: 'FeedForward · my AI content insights tool'
     },
     ar: {
       prompt: 'المهمة / بناء نموذج أولي بالذكاء الاصطناعي',
@@ -583,6 +583,24 @@ menuButton?.addEventListener('click', () => {
   menuButton.setAttribute('aria-expanded', String(nextState));
   nav.classList.toggle('open', nextState);
   document.body.classList.toggle('menu-open', nextState);
+  if (nextState) nav.querySelector('a')?.focus();
+});
+
+window.matchMedia('(min-width: 721px)').addEventListener?.('change', (event) => { if (event.matches) closeMenu(); });
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && nav?.classList.contains('open')) {
+    closeMenu();
+    menuButton?.focus();
+  }
+  if (event.key === 'Tab' && nav?.classList.contains('open') && menuButton?.offsetParent) {
+    const stops = [...nav.querySelectorAll('a'), menuButton];
+    const first = stops[0];
+    const last = stops[stops.length - 1];
+    const inside = stops.includes(document.activeElement);
+    if (event.shiftKey && (document.activeElement === first || !inside)) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && (document.activeElement === last || !inside)) { event.preventDefault(); first.focus(); }
+  }
 });
 
 nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
@@ -693,7 +711,8 @@ const updateReelSoundButtons = () => {
   reelSoundButtons.forEach((button, index) => {
     const isAudible = button.dataset.audible === 'true';
     button.setAttribute('aria-pressed', String(isAudible));
-    button.setAttribute('aria-label', reelSoundLabel(!isAudible));
+    const reelName = button.closest('.phone-screen')?.querySelector('video')?.getAttribute('aria-label');
+    button.setAttribute('aria-label', reelName ? `Sound for ${reelName}` : 'Sound');
   });
 };
 
@@ -1258,7 +1277,6 @@ const dismissPageLoader = () => {
   const delay = Math.max(0, minimumDisplay - (performance.now() - loaderStartedAt));
   window.setTimeout(() => {
     document.documentElement.classList.add('is-ready');
-    document.body.setAttribute('aria-busy', 'false');
     window.setTimeout(() => {
       document.documentElement.classList.remove('is-loading', 'is-ready');
       if (pageLoader) pageLoader.hidden = true;
@@ -1266,7 +1284,6 @@ const dismissPageLoader = () => {
   }, delay);
 };
 
-document.body.setAttribute('aria-busy', 'true');
 if (document.readyState === 'complete') dismissPageLoader();
 else window.addEventListener('load', dismissPageLoader, { once: true });
 window.setTimeout(dismissPageLoader, 3500);
@@ -1335,8 +1352,12 @@ document.querySelector('[data-year]').textContent = new Date().getFullYear();
     }
     if (projects.length) {
       let active = -1;
-      projects.forEach((project, i) => { if (project.getBoundingClientRect().top < vh * .45) active = i; });
-      indexLinks.forEach((link, i) => link.classList.toggle('is-current', i === active));
+      projects.forEach((project, i) => { const r = project.getBoundingClientRect(); if (r.top < vh * .45 && r.bottom > vh * .45) active = i; });
+      indexLinks.forEach((link, i) => {
+        link.classList.toggle('is-current', i === active);
+        if (i === active) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
     }
   };
   const requestDepth = () => { if (!depthFrame) depthFrame = requestAnimationFrame(updateDepth); };
