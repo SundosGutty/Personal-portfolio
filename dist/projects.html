@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Projects by Sundos Gutty: TravelMa3Sundos, Kalimero Catering, Mendeli Street Hotel and FeedForward.">
+  <title>Projects | Sundos Gutty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Scoutie+Sans:wght@200..800&family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261222-scenes374">
+  <style>
+    /* The projects page: one light ground, one ink, thin rules between the work, everything on the same two edges */
+    .pp { --line: rgba(32, 30, 31, .14); --muted: #5d5753; background: var(--white); color: var(--gray); }
+    .pp-wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+    .pp a { text-underline-offset: .2em; }
+    .pp :focus-visible { outline: 2px solid var(--gray); outline-offset: 3px; }
+
+    .pp-top { border-bottom: 1px solid var(--line); }
+    .pp-top .pp-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+    .pp-home { font-weight: 700; text-decoration: none; }
+    .pp-nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); }
+    .pp-nav a, .pp-home { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; }
+    .pp-nav a:hover, .pp-home:hover { text-decoration: underline; }
+
+    .pp-intro { padding: clamp(56px, 11vh, 120px) 0 clamp(40px, 7vh, 72px); }
+    .pp-intro h1 { font: 700 clamp(40px, 6vw, 80px)/1 var(--sans); letter-spacing: -.03em; }
+    .pp-lead { max-width: 40ch; margin-top: 20px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; color: var(--muted); }
+
+    /* the four projects at a glance, each a link to its section */
+    .pp-index { border-top: 1px solid var(--line); }
+    .pp-index a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 11rem; align-items: baseline; gap: 8px 32px; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+    .pp-index b { font-size: clamp(18px, 1.6vw, 22px); font-weight: 700; }
+    .pp-index span { justify-self: start; text-align: left; color: var(--muted); }
+    .pp-index i { justify-self: end; }
+    .pp-index i { font-style: normal; font-weight: 600; white-space: nowrap; }
+    .pp-index a:hover b { text-decoration: underline; }
+
+    .pj { padding: clamp(72px, 11vw, 136px) 0 0; scroll-margin-top: 24px; }
+    .pj + .pj { margin-top: clamp(72px, 11vw, 136px); border-top: 1px solid var(--line); }
+    .pj-head { display: grid; grid-template-columns: 5fr 7fr; gap: 24px clamp(32px, 5vw, 80px); align-items: start; }
+    .pj h2 { font: 700 clamp(30px, 3.6vw, 48px)/1.05 var(--sans); letter-spacing: -.02em; }
+    .pj-meta { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+    .pj-meta strong { display: block; margin-bottom: 2px; font-size: clamp(22px, 2vw, 28px); font-weight: 700; color: var(--gray); }
+    .pj-body p { max-width: 58ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; }
+    .pj-body p + p { margin-top: 12px; }
+    .pj-body .pj-tags { margin-top: 20px; font-size: 15px; color: var(--muted); }
+
+    .pj h3 { margin: clamp(48px, 7vw, 80px) 0 0; font: 600 clamp(19px, 1.6vw, 23px)/1.3 var(--sans); letter-spacing: -.01em; }
+    .pj-note { margin-top: 6px; font-size: 15px; color: var(--muted); }
+
+    /* the work itself: equal tiles on one grid */
+    .pj-grid { align-items: start; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: 24px; }
+    .pj-grid.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .pj-grid video, .pj-grid img { width: 100%; border-radius: 12px; background: #e7e1d8; }
+    .pj-grid video { aspect-ratio: 9 / 16; object-fit: cover; }
+    .pj-grid img { height: auto; box-shadow: 0 0 0 1px var(--line); }
+    .pj-shot { display: block; border-radius: 12px; transition: transform .2s ease; }
+    .pj-shot:hover { transform: translateY(-2px); }
+
+    .pj-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(16px, 2vw, 32px); margin-top: 24px; }
+    .pj-stats div { padding-top: 16px; border-top: 1px solid var(--gray); }
+    .pj-stats dt { font-size: 15px; color: var(--muted); }
+    .pj-stats dd { margin-top: 4px; font: 700 clamp(32px, 3.8vw, 52px)/1 var(--sans); letter-spacing: -.02em; }
+    .pj-stats small { display: block; margin-top: 8px; font: 400 14px/1.4 var(--sans); color: var(--muted); letter-spacing: 0; }
+
+    .pj-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .pp-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--gray); border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
+    .pp-btn:hover { background: var(--gray); color: var(--white); }
+    .pp-btn.solid { background: var(--gray); color: var(--white); }
+    .pp-btn.solid:hover { background: var(--blue); border-color: var(--blue); }
+
+    .pp-end { margin-top: clamp(96px, 14vw, 168px); padding: clamp(56px, 8vw, 96px) 0 40px; border-top: 1px solid var(--line); }
+    .pp-end h2 { font: 700 clamp(30px, 3.6vw, 48px)/1.05 var(--sans); letter-spacing: -.02em; }
+    .pp-end .pj-links { margin-top: 24px; }
+    .pp-end .pp-small { display: flex; justify-content: space-between; gap: 16px; margin-top: clamp(56px, 8vw, 96px); font-size: 14px; color: var(--muted); }
+    .pp-end .pp-small a { display: inline-flex; align-items: center; min-height: 44px; }
+
+    @media (max-width: 860px) {
+      .pj-head { grid-template-columns: 1fr; }
+      .pp-index a { grid-template-columns: minmax(0, 1fr) auto; }
+      .pp-index span { grid-column: 1 / -1; grid-row: 2; }
+      .pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pj-grid.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .pj-grid.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pj-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 420px) { .pp-nav .pp-cv { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .pj-shot, .pp-btn { transition: none; } .pj-shot:hover { transform: none; } }
+  </style>
+</head>
+<body class="pp">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="pp-top">
+    <div class="pp-wrap">
+      <a class="pp-home" href="index.html">Sundos Gutty</a>
+      <nav class="pp-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a class="pp-cv" href="assets/sundos-gutty-cv.pdf" download="Sundos-Gutty-CV.pdf">Download CV</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="pp-wrap">
+    <section class="pp-intro" aria-labelledby="pp-title">
+      <h1 id="pp-title">Projects</h1>
+      <p class="pp-lead">Four projects. Real numbers. Find what people need. Make it useful. Let the numbers pick the next post.</p>
+    </section>
+
+    <nav aria-label="Projects on this page">
+      <ul class="pp-index">
+        <li><a href="#travelma3sundos"><b>TravelMa3Sundos</b><span>A travel platform that helps people plan better and spend smarter</span><i>1.2K → 26.2K</i></a></li>
+        <li><a href="#kalimero"><b>Kalimero Catering</b><span>A catering brand starting social from zero</span><i>Launching soon</i></a></li>
+        <li><a href="#hotel"><b>Mendeli Street Hotel</b><span>A calm, polished feed for a boutique hotel in Tel Aviv</span><i>2017 to 2021</i></a></li>
+        <li><a href="#feedforward"><b>FeedForward</b><span>Turns Insights screenshots into three ranked content tests</span><i>Insights → next post</i></a></li>
+      </ul>
+    </nav>
+
+    <article class="pj" id="travelma3sundos" aria-labelledby="tm-title">
+      <div class="pj-head">
+        <div>
+          <h2 id="tm-title">TravelMa3Sundos</h2>
+          <p class="pj-meta"><strong>1.2K → 26.2K</strong>followers, grown organically, 2021 to 2026</p>
+        </div>
+        <div class="pj-body">
+          <p>A travel platform that helps people plan better and spend smarter.</p>
+          <p>My live lab for what people save and share.</p>
+          <p class="pj-tags">Research, strategy, filming, community, analytics, partnerships.</p>
+        </div>
+      </div>
+
+      <h3>Value for money became my strongest content. Useful beats pretty.</h3>
+      <p class="pj-note">Best reel, a spa stay: 92.9K views, 1.1K shares.</p>
+      <div class="pj-grid">
+        <video controls playsinline preload="none" poster="assets/reel-01-poster.jpg" aria-label="Reel: Knicks night in New York, 3.5K views, 30 shares"><source src="assets/reel-01.mp4" type="video/mp4"></video>
+        <video controls playsinline preload="none" poster="assets/reel-02-poster.jpg" aria-label="Reel: a luxury spa stay, 92.9K views, 1.1K shares"><source src="assets/reel-02.mp4" type="video/mp4"></video>
+        <video controls playsinline preload="none" poster="assets/reel-03-poster.jpg" aria-label="Reel: a flight hack, 25.1K views, 734 shares"><source src="assets/reel-03.mp4" type="video/mp4"></video>
+        <video controls playsinline preload="none" poster="assets/reel-04-poster.jpg" aria-label="Reel: a perfect day in SoHo, New York, 6.6K views, 258 saves"><source src="assets/reel-04.mp4" type="video/mp4"></video>
+      </div>
+
+      <h3>The results</h3>
+      <dl class="pj-stats">
+        <div><dt>Followers</dt><dd>26.2K <small>from 1.2K in 2021</small></dd></div>
+        <div><dt>Views</dt><dd>98.9K <small>selected period, all formats</small></dd></div>
+        <div><dt>Latest post</dt><dd>46.4K <small>views in 8 days</small></dd></div>
+        <div><dt>Saves</dt><dd>792 <small>over 2× its likes</small></dd></div>
+      </dl>
+      <p class="pj-note">Source: Instagram dashboard, November 2026.</p>
+      <div class="pj-grid">
+        <a class="pj-shot" href="assets/instagram-profile-1857.jpeg" target="_blank" rel="noopener"><img src="assets/instagram-profile-1857.jpeg" width="1284" height="2778" loading="lazy" decoding="async" alt="Archived Instagram profile showing 1,857 followers (opens full size in a new tab)"></a>
+        <a class="pj-shot" href="assets/instagram-dashboard-26201.jpeg" target="_blank" rel="noopener"><img src="assets/instagram-dashboard-26201.jpeg" width="1320" height="2868" loading="lazy" decoding="async" alt="Instagram professional dashboard showing 26,201 followers and 98,916 views (opens full size in a new tab)"></a>
+        <a class="pj-shot" href="assets/instagram-performance-98916.jpeg" target="_blank" rel="noopener"><img src="assets/instagram-performance-98916.jpeg" width="1320" height="2868" loading="lazy" decoding="async" alt="Instagram Insights showing 98,916 views and views by content type (opens full size in a new tab)"></a>
+        <a class="pj-shot" href="assets/post-insights-46416.jpg" target="_blank" rel="noopener"><img src="assets/post-insights-46416.jpg" width="589" height="970" loading="lazy" decoding="async" alt="Instagram post insights showing 46,416 views, 27,921 viewers, 792 saves, 392 shares and 94 follows (opens full size in a new tab)"></a>
+      </div>
+      <div class="pj-links">
+        <a class="pp-btn solid" href="https://www.instagram.com/travelma3sundos/" target="_blank" rel="noreferrer">Visit TravelMa3Sundos</a>
+        <a class="pp-btn" href="https://www.instagram.com/p/DgGBy-lla8A/" target="_blank" rel="noreferrer">View the latest post</a>
+      </div>
+    </article>
+
+    <article class="pj" id="kalimero" aria-labelledby="kalimero-title">
+      <div class="pj-head">
+        <div>
+          <h2 id="kalimero-title">Kalimero Catering</h2>
+          <p class="pj-meta"><strong>Launching soon</strong>Launch content produced and scheduled</p>
+        </div>
+        <div class="pj-body">
+          <p>A catering brand starting social from zero.</p>
+          <p>I set up its channels, wrote the brief and planned the calendar.</p>
+          <p>The launch shows food cooked live and a clear call to book.</p>
+        </div>
+      </div>
+      <h3>Launch content</h3>
+      <div class="pj-grid">
+        <video controls playsinline preload="none" poster="assets/kalimero-reel-01-poster.jpg" aria-label="Kalimero launch reel: live pizza station"><source src="assets/kalimero-reel-01.mp4" type="video/mp4"></video>
+        <video controls playsinline preload="none" poster="assets/kalimero-reel-02-poster.jpg" aria-label="Kalimero launch reel: event atmosphere"><source src="assets/kalimero-reel-02.mp4" type="video/mp4"></video>
+      </div>
+      <div class="pj-grid six">
+        <a class="pj-shot" href="assets/kalimero-slide-1.jpg" target="_blank" rel="noopener"><img src="assets/kalimero-slide-1.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Kalimero carousel slide 1 of 6: a chef in a Kalimero apron behind a seaside buffet. The Hebrew text says: here, the food is the event. Catering that leaves your guests wanting more. (opens full size in a new tab)"></a>
+        <a class="pj-shot" href="assets/kalimero-slide-2.jpg" target="_blank" rel="noopener"><img src="assets/kalimero-slide-2.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Kalimero carousel slide 2 of 6: the chef serving a pizza. The Hebrew text says: nice to meet you, we are Kalimero. We come to you, set up the station and cook everything in front of your guests. (opens full size in a new tab)"></a>
+        <a class="pj-shot" href="assets/kalimero-slide-3.jpg" target="_blank" rel="noopener"><img src="assets/kalimero-slide-3.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Kalimero carousel slide 3 of 6: pizzas lined up on a long table. The Hebrew text says: choose one concept or a few for the event: pizzas, burgers, schnitzels in challah. (opens full size in a new tab)"></a>
+        <a class="pj-shot" href="assets/kalimero-slide-4.jpg" target="_blank" rel="noopener"><img src="assets/kalimero-slide-4.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Kalimero carousel slide 4 of 6: rows of filled buns on a tiered stand. The Hebrew text says: hot, fresh and all in front of your eyes. Food comes out of the station all evening. (opens full size in a new tab)"></a>
+        <a class="pj-shot" href="assets/kalimero-slide-5.jpg" target="_blank" rel="noopener"><img src="assets/kalimero-slide-5.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Kalimero carousel slide 5 of 6: three team members at the station facing the sea. The Hebrew text says: we set up and we stay. Our team is at the station from the start of the event to the end. (opens full size in a new tab)"></a>
+        <a class="pj-shot" href="assets/kalimero-slide-6.jpg" target="_blank" rel="noopener"><img src="assets/kalimero-slide-6.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Kalimero carousel slide 6 of 6, the booking call to action: planning an event? Send us the date, location and number of guests. Phone 050-228-7056. (opens full size in a new tab)"></a>
+      </div>
+    </article>
+
+    <article class="pj" id="hotel" aria-labelledby="hotel-title">
+      <div class="pj-head">
+        <div>
+          <h2 id="hotel-title">Mendeli Street Hotel</h2>
+          <p class="pj-meta"><strong>2017 to 2021</strong>Concierge and social media coordinator, Tel Aviv</p>
+        </div>
+        <div class="pj-body">
+          <p>A calm, polished feed for a boutique hotel in Tel Aviv. Made for couples after a stylish city escape.</p>
+          <p>I planned the shoot days with photographers and videographers.</p>
+        </div>
+      </div>
+      <div class="pj-grid">
+        <a class="pj-shot" href="assets/mendeli-grid-01.jpg" target="_blank" rel="noopener"><img src="assets/mendeli-grid-01.jpg" width="589" height="1070" loading="lazy" decoding="async" alt="Mendeli Street Hotel Instagram grid with rooms, cocktails, food and couples (opens full size in a new tab)"></a>
+        <a class="pj-shot" href="assets/mendeli-grid-02.jpg" target="_blank" rel="noopener"><img src="assets/mendeli-grid-02.jpg" width="589" height="1070" loading="lazy" decoding="async" alt="Mendeli Street Hotel Instagram grid with the hotel entrance, branded tote bags, breakfast and wine (opens full size in a new tab)"></a>
+      </div>
+      <div class="pj-links">
+        <a class="pp-btn" href="https://www.instagram.com/p/Bs-EGYwnnQS/" target="_blank" rel="noreferrer">First hotel post</a>
+        <a class="pp-btn" href="https://www.instagram.com/p/B2eIiKznqcC/" target="_blank" rel="noreferrer">Second hotel post</a>
+      </div>
+    </article>
+
+    <article class="pj" id="feedforward" aria-labelledby="feedforward-title">
+      <div class="pj-head">
+        <div>
+          <h2 id="feedforward-title">FeedForward</h2>
+          <p class="pj-meta"><strong>Insights → next post</strong>Tested on my own account data</p>
+        </div>
+        <div class="pj-body">
+          <p>Insights say what happened, not what to post next.</p>
+          <p>FeedForward turns Insights screenshots into three ranked content tests.</p>
+          <p>I designed it and tested it on my own account.</p>
+          <p class="pj-tags">AI analysis, prompt design, Instagram Insights.</p>
+          <div class="pj-links">
+            <a class="pp-btn solid" href="https://github.com/SundosGutty/FeedForward" target="_blank" rel="noreferrer">View FeedForward on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="pp-end">
+    <div class="pp-wrap">
+      <h2>Get in touch</h2>
+      <div class="pj-links">
+        <a class="pp-btn solid" href="mailto:sundosgutty@gmail.com">sundosgutty@gmail.com</a>
+        <a class="pp-btn" href="https://www.linkedin.com/in/sundos-guty/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="pp-btn" href="assets/sundos-gutty-cv.pdf" download="Sundos-Gutty-CV.pdf">Download CV</a>
+      </div>
+      <p class="pp-small"><span>© 2026 Sundos Gutty</span><a href="index.html">Back to the main page</a></p>
+    </div>
+  </footer>
+</body>
+</html>

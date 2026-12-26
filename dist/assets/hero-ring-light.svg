@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 802" aria-hidden="true">
+  <defs>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#fff7ec" stop-opacity=".55"/><stop offset="1" stop-color="#fff7ec" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f1e9"/><stop offset="1" stop-color="#d8d0c4"/></linearGradient>
+    <linearGradient id="pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f08a5d"/><stop offset=".5" stop-color="#e5683c"/><stop offset="1" stop-color="#c9542c"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c7d4"/><stop offset="1" stop-color="#eaa6bb"/></linearGradient>
+  </defs>
+  <circle cx="128" cy="122" r="126" fill="url(#glow)"/>
+  <!-- ring -->
+  <circle cx="128" cy="122" r="88" fill="none" stroke="url(#rim)" stroke-width="30"/>
+  <circle cx="128" cy="122" r="88" fill="none" stroke="#fffaf2" stroke-width="16"/>
+  <circle cx="128" cy="122" r="103" fill="none" stroke="#cfc6b9" stroke-width="2"/>
+  <circle cx="128" cy="122" r="73" fill="none" stroke="#cfc6b9" stroke-width="2"/>
+  <!-- phone holder and phone -->
+  <path fill="#3a3739" d="M124 196H132V232H124Z"/>
+  <path fill="#3a3739" d="M124 150H132V196H124Z"/>
+  <rect x="104" y="76" width="48" height="92" rx="8" fill="#2c2a2d"/>
+  <rect x="108" y="82" width="40" height="80" rx="5" fill="url(#screen)"/>
+  <circle cx="128" cy="122" r="7" fill="#e5683c"/>
+  <rect x="98" y="150" width="60" height="8" rx="3" fill="#3a3739"/>
+  <!-- pole -->
+  <path fill="url(#pole)" d="M123 226H133V690H123Z"/>
+  <rect x="117" y="420" width="22" height="16" rx="4" fill="#c9542c"/>
+  <rect x="119" y="640" width="18" height="12" rx="3" fill="#c9542c"/>
+  <!-- tripod -->
+  <path stroke="#c9542c" stroke-width="8" stroke-linecap="round" fill="none" d="M128 660L132 770"/>
+  <path stroke="url(#pole)" stroke-width="9" stroke-linecap="round" fill="none" d="M128 660L40 784M128 660L216 784"/>
+  <path fill="#3a3739" d="M32 780H50V790H32ZM206 780H224V790H206ZM126 766H138V774H126Z"/>
+</svg>
